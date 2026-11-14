@@ -6,3 +6,5 @@ docs/assets/
 paper/
 Estado_del_arte/
 tectonic_bin/
+pyproject.toml
+*.egg-info/

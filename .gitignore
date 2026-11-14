@@ -29,3 +29,6 @@ archivos_de_testimg/
 *.log
 *.exe
 *.bak
+*.egg-info/
+build/
+dist/
