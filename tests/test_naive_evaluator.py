@@ -15,8 +15,8 @@ class TestNaiveWalkForwardEvaluator(unittest.TestCase):
         evaluator = NaiveWalkForwardEvaluator(df)
         res = evaluator.run(initial_window=150, stride=20, horizon=300, blocks=60)
 
-        # 1. Column count schema (247 columns)
-        self.assertEqual(res.shape[1], 247, f"Expected 247 columns, got {res.shape[1]}")
+        # 1. Column count schema (367 columns: 7 metadata + 60 * 6 block metrics)
+        self.assertEqual(res.shape[1], 367, f"Expected 367 columns, got {res.shape[1]}")
 
         # 2. Metadata column names & constant values
         expected_meta = ['Model', 'Ticker', 'Iteracion (Velas Vistas)', 'Drift (k)', 'SINDy R2', 'Validez', 'Latencia_ms']
@@ -65,7 +65,7 @@ class TestNaiveWalkForwardEvaluator(unittest.TestCase):
         res = evaluator.run(initial_window=150, stride=20, horizon=300, blocks=60)
 
         self.assertEqual(res.shape[0], 0)
-        self.assertEqual(res.shape[1], 247)
+        self.assertEqual(res.shape[1], 367)
 
     def test_naive_evaluator_indivisible_blocks(self):
         df = pd.DataFrame({'Close': np.arange(500), 'Ticker': 'TEST'})

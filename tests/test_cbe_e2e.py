@@ -190,8 +190,8 @@ def test_tier1_evaluator_parameter_flexibility(synthetic_market_df):
     res = evaluator.run(initial_window=100, stride=20, horizon=100, blocks=20)
     
     assert isinstance(res, pd.DataFrame)
-    # 7 metadata + 20*4 block metrics = 87 columns
-    assert res.shape[1] == 87, f"Expected 87 columns for 20 blocks, got {res.shape[1]}"
+    # 7 metadata + 20*6 block metrics = 127 columns
+    assert res.shape[1] == 127, f"Expected 127 columns for 20 blocks, got {res.shape[1]}"
 
 
 # ------------------------------------------------------------------------------
@@ -276,14 +276,14 @@ def test_tier2_fallback_behavior_on_mathematical_failure(synthetic_market_df):
 # ------------------------------------------------------------------------------
 
 def test_tier3_metric_schema_247_columns(synthetic_market_df):
-    """Verify output DataFrame has exactly 247 columns for horizon=300, blocks=60."""
+    """Verify output DataFrame has exactly 367 columns for horizon=300, blocks=60."""
     cls = get_evaluator_class('Naive')
     if cls is None:
         pytest.skip("NaiveWalkForwardEvaluator not available.")
     
     evaluator = cls(synthetic_market_df)
     res = evaluator.run(initial_window=150, stride=50, horizon=300, blocks=60)
-    assert res.shape[1] == 247, f"Expected 247 columns (7 metadata + 240 block metrics), got {res.shape[1]}"
+    assert res.shape[1] == 367, f"Expected 367 columns (7 metadata + 360 block metrics), got {res.shape[1]}"
 
 
 def test_tier3_column_naming_and_ordering(synthetic_market_df):

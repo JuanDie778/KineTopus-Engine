@@ -120,29 +120,29 @@ def test_lstm_predictions_validity(synthetic_market_data):
 # ------------------------------------------------------------------------------
 
 def test_lstm_schema_exact_247_columns(synthetic_market_data):
-    """Verify output DataFrame schema contains exactly 247 columns in precise contract order."""
+    """Verify output DataFrame schema contains exactly 367 columns in precise contract order."""
     evaluator = LSTMWalkForwardEvaluator(synthetic_market_data)
     df_res = evaluator.run(initial_window=150, stride=50, horizon=300, blocks=60)
     
-    assert df_res.shape[1] == 247, f"Expected 247 columns, got {df_res.shape[1]}"
+    assert df_res.shape[1] == 367, f"Expected 367 columns, got {df_res.shape[1]}"
     
     expected_meta = ['Model', 'Ticker', 'Iteracion (Velas Vistas)', 'Drift (k)', 'SINDy R2', 'Validez', 'Latencia_ms']
     assert list(df_res.columns[:7]) == expected_meta, f"Metadata columns mismatch: {list(df_res.columns[:7])}"
     
     expected_block_cols = []
     for b in range(1, 61):
-        expected_block_cols.extend([f'MAPE_B{b}', f'Naive_MAPE_B{b}', f'Hit_B{b}', f'CumHit_B{b}'])
+        expected_block_cols.extend([f'MAPE_B{b}', f'Naive_MAPE_B{b}', f'RMSE_B{b}', f'Hit_B{b}', f'CumHit_B{b}', f'Profit_B{b}'])
         
     assert list(df_res.columns[7:]) == expected_block_cols, "Block metric column names or ordering mismatch"
 
 
 def test_lstm_custom_horizon_blocks_schema(synthetic_market_data):
-    """Verify output schema adapts to custom horizon and blocks (e.g., horizon=100, blocks=20 -> 87 cols)."""
+    """Verify output schema adapts to custom horizon and blocks (e.g., horizon=100, blocks=20 -> 127 cols)."""
     evaluator = LSTMWalkForwardEvaluator(synthetic_market_data)
     df_res = evaluator.run(initial_window=100, stride=50, horizon=100, blocks=20)
     
-    # 7 metadata + 20 * 4 = 87 columns
-    assert df_res.shape[1] == 87, f"Expected 87 columns, got {df_res.shape[1]}"
+    # 7 metadata + 20 * 6 = 127 columns
+    assert df_res.shape[1] == 127, f"Expected 127 columns, got {df_res.shape[1]}"
     assert f'MAPE_B20' in df_res.columns
     assert f'MAPE_B21' not in df_res.columns
 

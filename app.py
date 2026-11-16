@@ -5,7 +5,6 @@ import pandas as pd
 import numpy as np
 import json
 
-from src.core.config import Config
 from src.ui.styles import apply_custom_css
 
 from src.ui.market_loader import MarketLoader

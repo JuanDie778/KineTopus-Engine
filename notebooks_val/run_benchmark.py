@@ -41,7 +41,7 @@ def main():
     CONTEXT_WINDOW = 1825      # Máximo lookback (~5 años diarios)
 
     TICKERS = ['BTC-USD', 'ETH-USD', 'MSFT', 'QQQ', 'XLF', 'GLD']
-    MODELS_TO_RUN = ['Kinetopus', 'Kinetopus_Original', 'ARIMA', 'LSTM', 'Naive']
+    MODELS_TO_RUN = ['Kinetopus', 'ARIMA', 'LSTM', 'Naive']
 
     DB_PATH = os.path.join(project_root, 'notebooks_val', 'unified_benchmark_db.csv')
     KINETOPUS_CSV = os.path.join(project_root, 'notebooks_val', 'backtest_kinetopus.csv')
@@ -145,10 +145,6 @@ def main():
             if model_name == 'Kinetopus':
                 from src.quant_engine.evaluator import WalkForwardEvaluator
                 return WalkForwardEvaluator(df_market, disable_norm=False, disable_returns=False, context_window=CONTEXT_WINDOW), True
-
-            elif model_name == 'Kinetopus_Original':
-                from src.quant_engine.evaluator_original import OriginalWalkForwardEvaluator
-                return OriginalWalkForwardEvaluator(df_market, disable_norm=False, disable_returns=False, context_window=CONTEXT_WINDOW), True
 
             elif model_name == 'ARIMA':
                 from src.quant_engine.arima_evaluator import AutoARIMAWalkForwardEvaluator
